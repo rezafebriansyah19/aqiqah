@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, MessageSquareHeart, Star } from 'lucide-react';
 import { SectionDivider } from '../../components/ui/IslamicOrnament';
 import { Reveal } from '../../components/ui/Reveal';
+import { assetPath } from '../../utils/asset';
 import styles from './HomeSections.module.css';
 
 const AUTO_SLIDE_MS = 5000;
@@ -112,7 +113,7 @@ export function TestimonialSection({ testimonials = [] }) {
                       {t.photoUrl && (
                         <div className={styles.testiPhotoWrap}>
                           <img
-                            src={t.photoUrl}
+                            src={assetPath(t.photoUrl)}
                             alt={`Testimoni ${t.customerName}`}
                             className={styles.testiPhoto}
                             loading="lazy"

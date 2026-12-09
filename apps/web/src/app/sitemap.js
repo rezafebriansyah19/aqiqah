@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 export default function sitemap() {
   const siteUrl = process.env.SITE_URL || 'http://localhost:3000';
   const now = new Date();

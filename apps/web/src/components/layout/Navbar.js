@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X, ShoppingBag, PackageSearch } from 'lucide-react';
 import { Link } from '../../i18n/navigation';
+import { assetPath } from '../../utils/asset';
 import { Button } from '../ui/Button';
 import styles from './Navbar.module.css';
 
@@ -57,7 +58,7 @@ export function Navbar({ transparentOverHero = false }) {
         <div className={styles.inner}>
           <Link href="/" className={styles.brand} aria-label="Beranda Let's Klik Aqiqah.id">
             <img
-              src={isSolid ? '/images/brand/logo-color.png' : '/images/logo.png'}
+              src={assetPath(isSolid ? '/images/brand/logo-color.png' : '/images/logo.png')}
               alt="Let's Klik Aqiqah.id"
               className={styles.logo}
               width={110}
@@ -103,7 +104,7 @@ export function Navbar({ transparentOverHero = false }) {
           <div className={styles.drawerBackdrop} onClick={() => setDrawerOpen(false)} />
           <aside className={styles.drawer} aria-label="Menu mobile">
             <div className={styles.drawerHeader}>
-              <img src="/images/logo.png" alt="Let's Klik Aqiqah.id" className={styles.logo} />
+              <img src={assetPath('/images/logo.png')} alt="Let's Klik Aqiqah.id" className={styles.logo} />
               <button
                 type="button"
                 className={styles.menuBtn}

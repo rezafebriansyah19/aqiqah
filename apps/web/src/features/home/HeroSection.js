@@ -17,6 +17,7 @@ import {
 import { Button } from '../../components/ui/Button';
 import { MosqueSilhouette } from '../../components/ui/IslamicOrnament';
 import { buildWhatsappUrl } from '../../services/api';
+import { assetPath } from '../../utils/asset';
 import styles from './HeroSection.module.css';
 
 const HIGHLIGHTS = [
@@ -79,7 +80,7 @@ export function HeroSection({ settings = {} }) {
         <AnimatePresence mode="sync">
           <motion.img
             key={BG_SLIDES[slideIdx].src}
-            src={BG_SLIDES[slideIdx].src}
+            src={assetPath(BG_SLIDES[slideIdx].src)}
             alt=""
             className={styles.bgSlideImg}
             initial={{ opacity: 0 }}
@@ -185,7 +186,7 @@ export function HeroSection({ settings = {} }) {
           >
             <div className={styles.archInner}>
               <Image
-                src="/images/hero-aqiqah.webp"
+                src={assetPath('/images/hero-aqiqah.webp')}
                 alt="Hidangan Aqiqah, bayi Muslim, dan domba putih Let's Klik Aqiqah.id"
                 width={700}
                 height={525}

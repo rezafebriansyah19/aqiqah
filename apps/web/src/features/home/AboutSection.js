@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Reveal } from '../../components/ui/Reveal';
+import { assetPath } from '../../utils/asset';
 import styles from './HomeSections.module.css';
 
 export function AboutSection({ settings = {} }) {
@@ -11,19 +12,19 @@ export function AboutSection({ settings = {} }) {
           <Reveal>
             <div className={styles.collage}>
               <img
-                src="/images/rumah.jpg"
+                src={assetPath('/images/rumah.jpg')}
                 alt="Gerai layanan Let's Klik Aqiqah.id"
                 className={styles.collageMain}
                 loading="lazy"
               />
               <img
-                src="/images/11.jpg"
+                src={assetPath('/images/11.jpg')}
                 alt="Dokumentasi nasi box Let's Klik Aqiqah.id"
                 className={styles.collageSub}
                 loading="lazy"
               />
               <img
-                src="/images/1.jpg"
+                src={assetPath('/images/1.jpg')}
                 alt="Paket nasi box dan sertifikat aqiqah"
                 className={styles.collageSub}
                 loading="lazy"

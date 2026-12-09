@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CHILD_GENDERS, formatRupiah } from '@lets-klik/shared';
 import { Link } from '../../i18n/navigation';
 import { Modal } from '../../components/ui/Modal';
+import { assetPath } from '../../utils/asset';
 import styles from './PackageDetailModal.module.css';
 
 export function PackageDetailModal({ pkg, onClose }) {
@@ -21,7 +22,7 @@ export function PackageDetailModal({ pkg, onClose }) {
   return (
     <Modal open={Boolean(pkg)} onClose={onClose} title={`${pkg.name}${pkg.tagline ? ` — ${pkg.tagline}` : ''}`} wide>
       <div className={styles.top}>
-        <img src={pkg.imageUrl || '/images/package-feast.webp'} alt={pkg.name} className={styles.img} />
+        <img src={assetPath(pkg.imageUrl || '/images/package-feast.webp')} alt={pkg.name} className={styles.img} />
         <div>
           <p className={styles.desc}>{pkg.description}</p>
           <p className={styles.menuTitle}>Isi Menu Dalam Box</p>

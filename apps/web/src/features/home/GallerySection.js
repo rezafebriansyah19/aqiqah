@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button';
 import { SectionDivider } from '../../components/ui/IslamicOrnament';
 import { Modal } from '../../components/ui/Modal';
 import { Reveal } from '../../components/ui/Reveal';
+import { assetPath } from '../../utils/asset';
 import styles from './GallerySection.module.css';
 
 const INITIAL_VISIBLE = 8;
@@ -112,7 +113,7 @@ export function GallerySection({ galleries = [] }) {
                     <ZoomIn size={16} />
                   </span>
                   <img
-                    src={item.thumbUrl || item.imageUrl}
+                    src={assetPath(item.thumbUrl || item.imageUrl)}
                     alt={item.altText || item.title}
                     className={styles.img}
                     loading="lazy"
@@ -147,7 +148,7 @@ export function GallerySection({ galleries = [] }) {
         {activeItem && (
           <div>
             <div className={styles.lightboxStage}>
-              <img src={activeItem.imageUrl} alt={activeItem.altText || activeItem.title} className={styles.lightboxImg} />
+              <img src={assetPath(activeItem.imageUrl)} alt={activeItem.altText || activeItem.title} className={styles.lightboxImg} />
               {filtered.length > 1 && (
                 <>
                   <button

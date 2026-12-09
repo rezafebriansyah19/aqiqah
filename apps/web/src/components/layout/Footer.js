@@ -1,6 +1,7 @@
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { Link } from '../../i18n/navigation';
 import { buildWhatsappUrl } from '../../services/api';
+import { assetPath } from '../../utils/asset';
 import styles from './Footer.module.css';
 
 export function Footer({ settings = {} }) {
@@ -16,7 +17,7 @@ export function Footer({ settings = {} }) {
     <footer id="kontak" className={styles.footer}>
       <div className={styles.top}>
         <div>
-          <img src="/images/logo.png" alt="Let's Klik Aqiqah.id" className={styles.logo} />
+          <img src={assetPath('/images/logo.png')} alt="Let's Klik Aqiqah.id" className={styles.logo} />
           <p className={styles.tagline}>{settings.brand_tagline || 'Aqiqah Mudah, Berkah untuk Keluarga Anda.'}</p>
           <p className={styles.desc}>
             {settings.brand_description || "Platform layanan Aqiqah dan Catering profesional dari Let's Klik Aqiqah.id oleh SIDQAVEN."}

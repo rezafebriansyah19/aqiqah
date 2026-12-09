@@ -40,6 +40,7 @@ export function adminFetch(path, options = {}) {
 
 /** Fetch di sisi server (RSC / generateMetadata) langsung ke API internal. */
 export async function serverApiFetch(path, { revalidate = 30 } = {}) {
+  if (process.env.GITHUB_PAGES === 'true') return null;
   try {
     const res = await fetch(`${API_INTERNAL}/api/v1${path}`, {
       next: revalidate === 0 ? undefined : { revalidate },

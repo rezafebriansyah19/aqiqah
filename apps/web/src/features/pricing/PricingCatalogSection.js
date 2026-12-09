@@ -7,6 +7,7 @@ import { Button } from '../../components/ui/Button';
 import { SectionDivider } from '../../components/ui/IslamicOrnament';
 import { Reveal } from '../../components/ui/Reveal';
 import { PackageDetailModal } from './PackageDetailModal';
+import { assetPath } from '../../utils/asset';
 import styles from './PricingCatalogSection.module.css';
 
 function groupPricesByBox(prices, childGender) {
@@ -124,7 +125,7 @@ export function PricingCatalogSection({ packages = [] }) {
                   <div className={styles.cardBody}>
                     <div className={styles.cardIntro}>
                       <img
-                        src={pkg.imageUrl || '/images/package-feast.webp'}
+                        src={assetPath(pkg.imageUrl || '/images/package-feast.webp')}
                         alt={pkg.name}
                         className={styles.cardImg}
                         loading="lazy"

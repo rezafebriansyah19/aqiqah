@@ -1,13 +1,12 @@
 import { Suspense } from 'react';
 import { setRequestLocale } from 'next-intl/server';
 import { serverApiFetch } from '../../../services/api';
+import { STATIC_PACKAGES, STATIC_SETTINGS } from '../../../data/static-fallback';
 import { Navbar } from '../../../components/layout/Navbar';
 import { Footer } from '../../../components/layout/Footer';
 import { FloatingWhatsApp } from '../../../components/layout/FloatingWhatsApp';
 import { OrderForm } from '../../../features/order/OrderForm';
 import styles from '../../../styles/commerce.module.css';
-
-export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Pemesanan Online',
@@ -24,9 +23,10 @@ export default async function OrderPage({ params }) {
     serverApiFetch('/settings', { revalidate: 0 }),
   ]);
 
-  const packages = pkgRes?.data || [];
+  const isStatic = process.env.GITHUB_PAGES === 'true';
+  const packages = pkgRes?.data || (isStatic ? STATIC_PACKAGES : []);
   const deliveryZones = zoneRes?.data || [];
-  const settings = setRes?.data || {};
+  const settings = setRes?.data || (isStatic ? STATIC_SETTINGS : {});
 
   return (
     <>

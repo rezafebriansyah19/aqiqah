@@ -1,5 +1,12 @@
 import { setRequestLocale } from 'next-intl/server';
 import { serverApiFetch } from '../../services/api';
+import {
+  STATIC_FAQS,
+  STATIC_GALLERIES,
+  STATIC_PACKAGES,
+  STATIC_SETTINGS,
+  STATIC_TESTIMONIALS,
+} from '../../data/static-fallback';
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
 import { FloatingWhatsApp } from '../../components/layout/FloatingWhatsApp';
@@ -14,8 +21,6 @@ import { FaqSection } from '../../features/home/FaqSection';
 import { LocationSection } from '../../features/home/LocationSection';
 import { CtaBannerSection } from '../../features/home/CtaBannerSection';
 
-export const dynamic = 'force-dynamic';
-
 export default async function HomePage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -28,11 +33,12 @@ export default async function HomePage({ params }) {
     serverApiFetch('/settings', { revalidate: 0 }),
   ]);
 
-  const packages = pkgRes?.data || [];
-  const galleries = galRes?.data || [];
-  const testimonials = testiRes?.data || [];
-  const faqs = faqRes?.data || [];
-  const settings = setRes?.data || {};
+  const isStatic = process.env.GITHUB_PAGES === 'true';
+  const packages = pkgRes?.data || (isStatic ? STATIC_PACKAGES : []);
+  const galleries = galRes?.data || (isStatic ? STATIC_GALLERIES : []);
+  const testimonials = testiRes?.data || (isStatic ? STATIC_TESTIMONIALS : []);
+  const faqs = faqRes?.data || (isStatic ? STATIC_FAQS : []);
+  const settings = setRes?.data || (isStatic ? STATIC_SETTINGS : {});
 
   const jsonLd = {
     '@context': 'https://schema.org',

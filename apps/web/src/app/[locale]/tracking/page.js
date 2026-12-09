@@ -1,13 +1,12 @@
 import { Suspense } from 'react';
 import { setRequestLocale } from 'next-intl/server';
 import { serverApiFetch } from '../../../services/api';
+import { STATIC_SETTINGS } from '../../../data/static-fallback';
 import { Navbar } from '../../../components/layout/Navbar';
 import { Footer } from '../../../components/layout/Footer';
 import { FloatingWhatsApp } from '../../../components/layout/FloatingWhatsApp';
 import { TrackingView } from '../../../features/tracking/TrackingView';
 import styles from '../../../styles/commerce.module.css';
-
-export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Tracking Pesanan',
@@ -18,7 +17,7 @@ export default async function TrackingPage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const setRes = await serverApiFetch('/settings', { revalidate: 60 });
-  const settings = setRes?.data || {};
+  const settings = setRes?.data || (process.env.GITHUB_PAGES === 'true' ? STATIC_SETTINGS : {});
 
   return (
     <>
