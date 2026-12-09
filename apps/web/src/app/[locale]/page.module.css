@@ -1,0 +1,24 @@
+.surface {
+  width: min(100% - 2rem, 64rem);
+  margin: 0 auto;
+  padding: 5rem 0;
+}
+
+.eyebrow {
+  color: var(--color-emerald);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.surface h1 {
+  max-width: 16ch;
+  margin: 0.75rem 0;
+  color: var(--color-forest);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+}
+
+.surface > p:last-child {
+  color: var(--color-muted);
+}

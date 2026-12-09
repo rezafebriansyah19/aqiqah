@@ -1,0 +1,529 @@
+.hero {
+  position: relative;
+  min-height: clamp(660px, 92vh, 880px);
+  padding: calc(var(--navbar-h) + 2.5rem) 0 6.5rem;
+  background:
+    radial-gradient(circle at 74% 38%, rgba(217, 174, 82, 0.22) 0%, rgba(217, 174, 82, 0) 48%),
+    radial-gradient(circle at 14% 78%, rgba(10, 82, 62, 0.5) 0%, transparent 52%),
+    linear-gradient(150deg, var(--color-emerald-dark) 0%, var(--color-emerald) 55%, #032d22 100%);
+  color: var(--color-ivory);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Subtle background slideshow layer */
+.bgSlides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bgSlideImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  opacity: 0.24;
+  will-change: opacity, transform;
+}
+
+/* Permanent deep-emerald left transparency gradient */
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(2, 41, 31, 0.96) 0%,
+      rgba(4, 52, 39, 0.91) 38%,
+      rgba(6, 61, 46, 0.72) 58%,
+      rgba(6, 61, 46, 0.42) 80%,
+      rgba(2, 41, 31, 0.65) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(2, 41, 31, 0.55) 0%,
+      rgba(2, 41, 31, 0) 24%,
+      rgba(2, 41, 31, 0) 76%,
+      rgba(2, 41, 31, 0.65) 100%
+    );
+  pointer-events: none;
+}
+
+/* Subtle Islamic geometric pattern */
+.geoPattern {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F4D78A' stroke-width='0.9'%3E%3Cpath d='M32 4L40 24L60 32L40 40L32 60L24 40L4 32L24 24Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+/* Ornamental gold curve accent */
+.ornamentCurve {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(760px, 65vw);
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.28;
+}
+
+/* Decorative hanging lanterns */
+.lanternLeft,
+.lanternRight {
+  position: absolute;
+  top: calc(var(--navbar-h) - 10px);
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(244, 215, 138, 0.45));
+}
+
+.lanternLeft {
+  left: clamp(0.75rem, 2.2vw, 2.4rem);
+  opacity: 0.85;
+}
+
+.lanternRight {
+  right: clamp(0.75rem, 2.2vw, 2.4rem);
+  opacity: 0.78;
+}
+
+/* Mosque silhouette anchored along bottom */
+.mosque {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  width: 100%;
+  height: 155px;
+  z-index: 1;
+  color: rgba(2, 34, 25, 0.6);
+  pointer-events: none;
+}
+
+/* Two-column main container */
+.inner {
+  position: relative;
+  z-index: 3;
+  width: min(100% - (var(--container-pad) * 2), var(--container-max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+}
+
+.leftCol {
+  max-width: 600px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(244, 215, 138, 0.55);
+  background: rgba(2, 41, 31, 0.62);
+  color: var(--color-gold-soft);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  margin-bottom: 1.3rem;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.5vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-ivory);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.32);
+}
+
+.headlineGold {
+  display: block;
+  background: linear-gradient(135deg, #f8e4a8 0%, #d9ae52 55%, #ebc770 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.goldRuleWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.95rem 0 1.25rem;
+}
+
+.goldRuleLine {
+  width: 190px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold-soft) 0%, var(--color-gold) 55%, transparent 100%);
+  border-radius: 2px;
+}
+
+.goldDiamond {
+  width: 7px;
+  height: 7px;
+  background: var(--color-gold-soft);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.desc {
+  font-size: clamp(1rem, 1.3vw, 1.13rem);
+  color: rgba(255, 248, 235, 0.9);
+  max-width: 44ch;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+/* 4 Trust indicators */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  margin-bottom: 2.2rem;
+  max-width: 550px;
+}
+
+.highlightItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: 0 0.55rem;
+  position: relative;
+}
+
+.highlightItem:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(244, 215, 138, 0.36), transparent);
+}
+
+.highlightIconWrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(6, 61, 46, 0.78);
+  border: 1.5px solid rgba(244, 215, 138, 0.52);
+  color: var(--color-gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform var(--t-fast), border-color var(--t-fast);
+}
+
+.highlightItem:hover .highlightIconWrap {
+  transform: translateY(-2px);
+  border-color: var(--color-gold-soft);
+}
+
+.highlightLabel {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(255, 248, 235, 0.94);
+}
+
+/* CTA Buttons with arrow micro-interaction */
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), border-color var(--t-fast);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.ctaSecondary:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.ctaArrow {
+  transition: transform var(--t-fast);
+}
+
+.ctaPrimary:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+/* Right side — Islamic pointed arch frame with warm golden glow */
+.rightCol {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ambientGlow {
+  position: absolute;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 215, 138, 0.32) 0%, rgba(217, 174, 82, 0.08) 48%, transparent 72%);
+  pointer-events: none;
+}
+
+.archOuter {
+  position: relative;
+  width: min(100%, 500px);
+  padding: 10px;
+  border-radius: 250px 250px 30px 30px;
+  border: 1.5px solid rgba(244, 215, 138, 0.55);
+  background: linear-gradient(180deg, rgba(244, 215, 138, 0.22) 0%, rgba(217, 174, 82, 0.06) 55%, rgba(2, 41, 31, 0.35) 100%);
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(244, 215, 138, 0.14) inset;
+}
+
+/* Delicate outer ornamental ring */
+.archOuter::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 258px 258px 36px 36px;
+  border: 1px solid rgba(217, 174, 82, 0.28);
+  pointer-events: none;
+}
+
+.archInner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 240px 240px 22px 22px;
+  border: 1.5px solid rgba(244, 215, 138, 0.42);
+  background: var(--color-emerald-dark);
+  aspect-ratio: 4 / 3.2;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+/* Soft bottom blend inside arch */
+.archVignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 41, 31, 0.12) 0%,
+    rgba(2, 41, 31, 0) 30%,
+    rgba(2, 41, 31, 0) 70%,
+    rgba(2, 41, 31, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.archCaptionBadge {
+  position: absolute;
+  bottom: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.56rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-emerald-dark);
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-gold-soft);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Background slide dots */
+.slideDots {
+  position: absolute;
+  right: max(1.5rem, var(--container-pad));
+  bottom: 4.6rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(2, 41, 31, 0.56);
+  border: 1px solid rgba(244, 215, 138, 0.3);
+}
+
+.slideDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  padding: 0;
+  background: rgba(255, 248, 235, 0.4);
+  cursor: pointer;
+  transition: width var(--t-base), background var(--t-base);
+}
+
+.slideDotActive {
+  width: 22px;
+  background: linear-gradient(90deg, var(--color-gold-soft), var(--color-gold));
+}
+
+/* Bottom curved wave & centered scroll button */
+.bottomWaveWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.bottomWaveSvg {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+.scrollDownBtn {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-emerald-dark);
+  border: 2px solid var(--color-gold);
+  color: var(--color-gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(2, 41, 31, 0.35);
+  transition: transform var(--t-fast), background var(--t-fast);
+}
+
+.scrollDownBtn:hover {
+  transform: translateX(-50%) translateY(3px);
+  background: var(--color-emerald);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+  .leftCol {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .goldRuleWrap {
+    justify-content: center;
+  }
+  .desc {
+    margin-inline: auto;
+  }
+  .highlights {
+    margin-inline: auto;
+  }
+  .ctas {
+    justify-content: center;
+  }
+  .archOuter {
+    width: min(100%, 460px);
+  }
+  .lanternLeft,
+  .lanternRight {
+    opacity: 0.45;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--navbar-h) + 1.5rem) 0 5.25rem;
+  }
+  .lanternLeft,
+  .lanternRight,
+  .slideDots {
+    display: none;
+  }
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.15rem;
+    max-width: 360px;
+  }
+  .highlightItem::after {
+    display: none;
+  }
+  .ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+  .ctas > * {
+    width: 100%;
+  }
+  .archOuter {
+    width: min(100%, 330px);
+    border-radius: 165px 165px 24px 24px;
+  }
+  .archOuter::before {
+    inset: -6px;
+    border-radius: 172px 172px 30px 30px;
+  }
+  .archInner {
+    border-radius: 156px 156px 18px 18px;
+  }
+  .archCaptionBadge {
+    font-size: 0.75rem;
+    padding: 0.46rem 0.9rem;
+    max-width: calc(100% - 0.5rem);
+    white-space: normal;
+    text-align: center;
+  }
+  .headline {
+    font-size: clamp(2rem, 8.2vw, 2.55rem);
+  }
+  .bottomWaveSvg {
+    height: 44px;
+  }
+  .scrollDownBtn {
+    width: 40px;
+    height: 40px;
+    bottom: 8px;
+  }
+}

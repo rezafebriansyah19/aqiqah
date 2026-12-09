@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+
+  /* Brand Palette — Let's Klik Aqiqah.id */
+  --color-emerald: #063d2e;
+  --color-emerald-mid: #0a523e;
+  --color-emerald-dark: #02291f;
+  --color-gold: #d9ae52;
+  --color-gold-deep: #b88b32;
+  --color-gold-soft: #f4d78a;
+  --color-ivory: #fff8eb;
+  --color-cream: #f4e8d1;
+  --color-cream-soft: #faf2e2;
+  --color-charcoal: #25251f;
+  --color-muted: #5a5b52;
+  --color-orange: #f36b21;
+  --color-white: #ffffff;
+
+  /* Semantic Status */
+  --color-success: #166534;
+  --color-success-bg: #dcfce7;
+  --color-warning: #92400e;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #991b1b;
+  --color-danger-bg: #fee2e2;
+  --color-info: #075985;
+  --color-info-bg: #e0f2fe;
+
+  /* Borders & Surfaces */
+  --border-gold: rgba(217, 174, 82, 0.42);
+  --border-subtle: rgba(6, 61, 46, 0.14);
+  --shadow-sm: 0 2px 10px rgba(2, 41, 31, 0.06);
+  --shadow-md: 0 10px 30px rgba(2, 41, 31, 0.1);
+  --shadow-lg: 0 20px 50px rgba(2, 41, 31, 0.16);
+  --shadow-gold: 0 8px 24px rgba(217, 174, 82, 0.25);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'DM Sans', 'Inter', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --container-pad: clamp(1rem, 3vw, 2rem);
+  --section-py: clamp(3.75rem, 6.5vw, 5.75rem);
+  --navbar-h: 78px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease-out);
+  --t-base: 260ms var(--ease-out);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --navbar-h: 66px;
+    --section-py: 3rem;
+  }
+}

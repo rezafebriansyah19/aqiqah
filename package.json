@@ -1,0 +1,34 @@
+{
+  "name": "lets-klik-aqiqah",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @lets-klik/web",
+    "dev:web": "npm run dev --workspace @lets-klik/web",
+    "dev:api": "npm run dev --workspace @lets-klik/api",
+    "build": "npm run build --workspace @lets-klik/web",
+    "start:web": "npm run start --workspace @lets-klik/web",
+    "start:api": "npm run start --workspace @lets-klik/api",
+    "lint": "npm run check:javascript && eslint .",
+    "check:javascript": "node scripts/check-javascript-only.mjs",
+    "test": "vitest run",
+    "db:migrate": "npm run db:migrate --workspace @lets-klik/api",
+    "db:migrate:status": "npm run db:migrate:status --workspace @lets-klik/api",
+    "db:seed": "npm run db:seed --workspace @lets-klik/api"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=22.13.0 <23",
+    "npm": ">=10.9.0 <12"
+  },
+  "packageManager": "npm@11.6.0"
+}

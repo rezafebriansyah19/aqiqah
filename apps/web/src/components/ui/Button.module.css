@@ -1,0 +1,104 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform var(--t-fast), background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.sm { padding: 0.5rem 1rem; font-size: 0.875rem; min-height: 36px; }
+.md { padding: 0.72rem 1.45rem; font-size: 0.95rem; min-height: 44px; }
+.lg { padding: 0.92rem 1.85rem; font-size: 1rem; min-height: 50px; }
+
+.gold {
+  background: linear-gradient(135deg, var(--color-gold-soft) 0%, var(--color-gold) 100%);
+  color: var(--color-emerald-dark);
+  box-shadow: var(--shadow-gold);
+}
+.gold:not(:disabled):hover {
+  background: linear-gradient(135deg, #f9e3a8 0%, #e1b85c 100%);
+  box-shadow: 0 10px 28px rgba(217, 174, 82, 0.36);
+}
+
+.emerald {
+  background: var(--color-emerald);
+  color: var(--color-ivory);
+  border-color: var(--color-emerald);
+}
+.emerald:not(:disabled):hover {
+  background: var(--color-emerald-mid);
+  border-color: var(--color-emerald-mid);
+}
+
+.outline {
+  background: transparent;
+  color: var(--color-emerald);
+  border-color: var(--color-emerald);
+}
+.outline:not(:disabled):hover {
+  background: var(--color-emerald);
+  color: var(--color-ivory);
+}
+
+.outlineLight {
+  background: rgba(255, 248, 235, 0.06);
+  color: var(--color-ivory);
+  border-color: rgba(244, 215, 138, 0.6);
+}
+.outlineLight:not(:disabled):hover {
+  background: rgba(244, 215, 138, 0.16);
+  border-color: var(--color-gold-soft);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-emerald);
+}
+.ghost:not(:disabled):hover {
+  background: rgba(6, 61, 46, 0.08);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+.danger:not(:disabled):hover {
+  background: #7f1d1d;
+}
+
+.full {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .lg {
+    padding: 0.82rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}

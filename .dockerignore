@@ -1,0 +1,10 @@
+.git
+.npm-cache
+node_modules
+**/node_modules
+**/.next
+coverage
+.env
+.env.*
+!.env.example
+npm-debug.log*

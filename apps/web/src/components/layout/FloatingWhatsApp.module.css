@@ -1,0 +1,45 @@
+.fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: #16a34a;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(22, 163, 74, 0.45);
+}
+
+.fabFallback {
+  background: var(--color-emerald);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 600px) {
+  .fab {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: calc(0.85rem + env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .label {
+    display: none;
+  }
+}
