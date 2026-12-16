@@ -50,7 +50,7 @@ export function Navbar({ transparentOverHero = false }) {
     return () => observer.disconnect();
   }, [transparentOverHero]);
 
-  const navHref = (id) => (transparentOverHero ? `#${id}` : `/#${id}`);
+  const navHref = (id) => (transparentOverHero ? `#${id}` : assetPath(`/#${id}`));
 
   return (
     <>

@@ -27,11 +27,11 @@ export function Footer({ settings = {} }) {
         <div>
           <h3 className={styles.heading}>Menu Utama</h3>
           <ul className={styles.list}>
-            <li><a href="/#beranda">Beranda</a></li>
-            <li><a href="/#tentang">Tentang Kami</a></li>
-            <li><a href="/#paket">Daftar Harga &amp; Paket</a></li>
-            <li><a href="/#galeri">Galeri Dokumentasi</a></li>
-            <li><a href="/#faq">Pertanyaan Umum (FAQ)</a></li>
+            <li><a href={assetPath('/#beranda')}>Beranda</a></li>
+            <li><a href={assetPath('/#tentang')}>Tentang Kami</a></li>
+            <li><a href={assetPath('/#paket')}>Daftar Harga &amp; Paket</a></li>
+            <li><a href={assetPath('/#galeri')}>Galeri Dokumentasi</a></li>
+            <li><a href={assetPath('/#faq')}>Pertanyaan Umum (FAQ)</a></li>
           </ul>
         </div>
 
@@ -40,8 +40,8 @@ export function Footer({ settings = {} }) {
           <ul className={styles.list}>
             <li><Link href="/order">Pemesanan Online</Link></li>
             <li><Link href="/tracking">Tracking Pesanan</Link></li>
-            <li><a href="/#kalkulator">Kalkulator Harga Aqiqah</a></li>
-            <li><a href="/#cara-pesan">Cara Pemesanan</a></li>
+            <li><a href={assetPath('/#kalkulator')}>Kalkulator Harga Aqiqah</a></li>
+            <li><a href={assetPath('/#cara-pesan')}>Cara Pemesanan</a></li>
             <li><Link href="/admin">Portal Admin</Link></li>
           </ul>
         </div>
